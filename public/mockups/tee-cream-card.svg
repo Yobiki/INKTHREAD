@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" height="100%">
+  <defs>
+    <radialGradient id="teeCreamFront" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="60%" stop-color="#F2EDE2"/>
+      <stop offset="100%" stop-color="#E5DECf"/>
+    </radialGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <!-- Main T-Shirt Body -->
+  <path d="M 230,105 C 255,135 345,135 370,105 L 490,170 L 450,265 L 400,240 L 405,620 C 405,630 395,635 385,635 L 215,635 C 205,635 195,630 195,620 L 200,240 L 150,265 L 110,170 Z" fill="url(#teeCreamFront)" stroke="#DDD4C4" stroke-width="1.5" filter="url(#softShadow)"/>
+  <!-- Collar Ribbing -->
+  <path d="M 230,105 C 255,140 345,140 370,105 C 355,85 245,85 230,105 Z" fill="#E8DFCE" stroke="#D4CABE" stroke-width="1.8"/>
+  <!-- Subtle Sleeve Seam Lines -->
+  <path d="M 400,240 L 490,170" stroke="#DDD4C4" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 200,240 L 110,170" stroke="#DDD4C4" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+</svg>

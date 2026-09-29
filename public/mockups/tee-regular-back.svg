@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" height="100%">
+  <defs>
+    <radialGradient id="teeRegBack" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#282828"/>
+      <stop offset="70%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </radialGradient>
+  </defs>
+  <path d="M 230,105 C 265,95 335,95 370,105 L 490,170 L 450,265 L 400,240 L 405,620 C 405,630 395,635 385,635 L 215,635 C 205,635 195,630 195,620 L 200,240 L 150,265 L 110,170 Z" fill="url(#teeRegBack)" stroke="#333333" stroke-width="1.5"/>
+  <path d="M 230,105 C 265,95 335,95 370,105 C 355,85 245,85 230,105 Z" fill="#1c1c1c" stroke="#383838" stroke-width="2"/>
+</svg>
