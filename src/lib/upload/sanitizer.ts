@@ -25,6 +25,8 @@ const ALLOWED_MIME_TYPES = [
   'image/svg+xml',
   'image/avif',
   'image/gif',
+  'video/mp4',
+  'video/webm',
 ];
 
 export function sanitizeSvgContent(rawSvg: string): string {
@@ -72,12 +74,26 @@ export function verifyMagicBytes(buffer: Buffer): string | null {
     return 'image/gif';
   }
 
-  // AVIF: ....ftyp (box header)
+  // AVIF / MP4: ....ftyp (box header)
   if (buffer.length >= 12 && buffer.toString('ascii', 4, 8) === 'ftyp') {
-    const brand = buffer.toString('ascii', 8, 12);
+    const brand = buffer.toString('ascii', 8, 12).toLowerCase();
     if (brand.includes('avif') || brand.includes('avis') || brand.includes('mif1')) {
       return 'image/avif';
     }
+    if (brand.includes('mp4') || brand.includes('isom') || brand.includes('iso2') || brand.includes('avc1')) {
+      return 'video/mp4';
+    }
+  }
+
+  // WebM: 1A 45 DF A3 (EBML Header)
+  if (
+    buffer.length >= 4 &&
+    buffer[0] === 0x1a &&
+    buffer[1] === 0x45 &&
+    buffer[2] === 0xdf &&
+    buffer[3] === 0xa3
+  ) {
+    return 'video/webm';
   }
 
   // SVG: starts with <svg or <?xml or contains <svg

@@ -386,7 +386,10 @@ export interface SiteSettings {
     titleStart: string;
     titleHighlight: string;
     subtitle: string;
+    mediaType?: 'video' | 'image';
+    videoUrl?: string;
     imageUrl?: string;
+    overlayDarkness?: number;
     primaryCtaText: string;
     primaryCtaLink?: string;
     secondaryCtaText: string;

@@ -20,7 +20,9 @@ import {
   ShieldCheck,
   ExternalLink,
   Layers,
-  AlertCircle
+  AlertCircle,
+  Video,
+  Film
 } from 'lucide-react';
 
 export default function CmsEditor({ initialSettings }: { initialSettings: SiteSettings }) {
@@ -33,6 +35,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
 
   const logoInputRef = useRef<HTMLInputElement>(null);
   const heroImageInputRef = useRef<HTMLInputElement>(null);
+  const heroVideoInputRef = useRef<HTMLInputElement>(null);
 
   // New Menu Item Draft
   const [newMenuLabel, setNewMenuLabel] = useState('');
@@ -91,6 +94,36 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
     } finally {
       setIsUploading(false);
       if (logoInputRef.current) logoInputRef.current.value = '';
+    }
+  };
+
+  const handleHeroVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        setSettings((prev) => ({
+          ...prev,
+          hero: { ...prev.hero, videoUrl: data.url, mediaType: 'video' },
+        }));
+      } else {
+        alert(data.error || 'Failed to upload hero video.');
+      }
+    } catch {
+      alert('Hero video upload error.');
+    } finally {
+      setIsUploading(false);
+      if (heroVideoInputRef.current) heroVideoInputRef.current.value = '';
     }
   };
 
@@ -412,23 +445,186 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
         </div>
       )}
 
-      {/* TAB 2: HERO BANNER & IMAGE */}
+      {/* TAB 2: HERO BANNER & VIDEO */}
       {activeTab === 'hero' && (
         <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 shadow-sm space-y-6">
-          <h3 className="font-black text-sm uppercase tracking-wider text-neutral-800 flex items-center gap-2">
-            <ImageIcon className="w-4 h-4 text-[#FF5A36]" />
-            <span>Homepage Hero Banner & Photography</span>
-          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 pb-4">
+            <div>
+              <h3 className="font-black text-sm uppercase tracking-wider text-neutral-800 flex items-center gap-2">
+                <Video className="w-4 h-4 text-[#FF5A36]" />
+                <span>Full-Screen Hero Media & Visual Experience</span>
+              </h3>
+              <p className="text-xs text-neutral-400 mt-0.5">
+                Configure ambient background video, fallback photography, overlay contrast, and typography.
+              </p>
+            </div>
+            <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-[#FF5A36]/10 text-[#FF5A36] self-start sm:self-auto">
+              Full-Screen Mode Active
+            </span>
+          </div>
 
-          {/* Hero Image Upload Box */}
-          <div className="p-5 rounded-2xl border border-neutral-200 bg-[#FAF7F0] space-y-4">
+          {/* Media Format Selector (Video vs Image) */}
+          <div className="space-y-3">
             <label className="text-xs font-extrabold uppercase tracking-wider text-neutral-600 block">
-              Hero Section Photography (Right Column Editorial Photo)
+              Hero Background Format
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() =>
+                  setSettings({
+                    ...settings,
+                    hero: { ...settings.hero, mediaType: 'video' },
+                  })
+                }
+                className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 ${
+                  (settings.hero.mediaType || 'video') === 'video'
+                    ? 'border-[#FF5A36] bg-[#FF5A36]/5 shadow-sm ring-1 ring-[#FF5A36]'
+                    : 'border-neutral-200 hover:border-neutral-300 bg-white'
+                }`}
+              >
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                  (settings.hero.mediaType || 'video') === 'video'
+                    ? 'bg-[#FF5A36] text-white'
+                    : 'bg-neutral-100 text-neutral-600'
+                }`}>
+                  <Video className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="font-extrabold text-xs text-neutral-900 block">
+                    Ambient Background Video (Recommended)
+                  </span>
+                  <span className="text-[11px] text-neutral-500 leading-snug block mt-0.5">
+                    Smooth looping streetwear video with text &amp; CTA buttons seamlessly overlapping on top.
+                  </span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setSettings({
+                    ...settings,
+                    hero: { ...settings.hero, mediaType: 'image' },
+                  })
+                }
+                className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 ${
+                  settings.hero.mediaType === 'image'
+                    ? 'border-[#FF5A36] bg-[#FF5A36]/5 shadow-sm ring-1 ring-[#FF5A36]'
+                    : 'border-neutral-200 hover:border-neutral-300 bg-white'
+                }`}
+              >
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                  settings.hero.mediaType === 'image'
+                    ? 'bg-[#FF5A36] text-white'
+                    : 'bg-neutral-100 text-neutral-600'
+                }`}>
+                  <ImageIcon className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="font-extrabold text-xs text-neutral-900 block">
+                    Full-Screen Static Photography
+                  </span>
+                  <span className="text-[11px] text-neutral-500 leading-snug block mt-0.5">
+                    High-resolution editorial fashion photo filling the entire screen with overlapping typography.
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Video Configuration (Shown when Video is Selected) */}
+          {(settings.hero.mediaType || 'video') === 'video' && (
+            <div className="p-5 rounded-2xl border border-neutral-200 bg-[#FAF7F0] space-y-4">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-neutral-700 block">
+                Background Video Asset &amp; Stream Source
+              </label>
+
+              <div className="flex flex-col lg:flex-row items-stretch gap-6">
+                {/* Live Video Preview Player */}
+                <div className="w-full lg:w-64 h-36 rounded-2xl border border-neutral-300 overflow-hidden bg-black shrink-0 relative shadow-md">
+                  <video
+                    src={settings.hero.videoUrl || '/videos/hero-fashion.webm'}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[9px] font-bold text-white uppercase">
+                    Preview Loop
+                  </div>
+                </div>
+
+                <div className="flex-1 space-y-3">
+                  <div>
+                    <label className="text-[11px] font-bold text-neutral-600 block mb-1">
+                      Video URL (Local Path or CDN Link)
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.hero.videoUrl || '/videos/hero-fashion.webm'}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          hero: { ...settings.hero, videoUrl: e.target.value },
+                        })
+                      }
+                      placeholder="/videos/hero-fashion.webm or https://..."
+                      className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs font-mono font-bold focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => heroVideoInputRef.current?.click()}
+                      disabled={isUploading}
+                      className="px-4 py-2 bg-[#141414] hover:bg-black text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-sm"
+                    >
+                      <Upload className="w-3.5 h-3.5 text-[#FF5A36]" />
+                      <span>{isUploading ? 'Uploading Video...' : 'Upload Video File (MP4 / WebM)'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSettings({
+                          ...settings,
+                          hero: { ...settings.hero, videoUrl: '/videos/hero-fashion.webm' },
+                        })
+                      }
+                      className="px-3 py-2 bg-white border border-neutral-300 text-neutral-700 hover:text-black font-bold text-xs rounded-xl transition-colors"
+                    >
+                      Use Built-in Fashion Video
+                    </button>
+
+                    <input
+                      ref={heroVideoInputRef}
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      onChange={handleHeroVideoUpload}
+                      className="hidden"
+                    />
+                  </div>
+                  <p className="text-[11px] text-neutral-400">
+                    Recommended: 1080p or 720p compressed WebM or MP4 loop under 15MB for fast loading.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Hero Poster / Fallback Image Box */}
+          <div className="p-5 rounded-2xl border border-neutral-200 bg-[#FAF7F0] space-y-4">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-neutral-700 block">
+              {(settings.hero.mediaType || 'video') === 'video'
+                ? 'Poster / Fallback Photography (Displays instantly while video loads)'
+                : 'Full-Screen Hero Photograph'}
             </label>
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
-              {/* Image Preview */}
-              <div className="w-44 h-48 rounded-2xl border border-neutral-300 overflow-hidden bg-neutral-100 shrink-0 shadow-md">
+              <div className="w-44 h-32 rounded-2xl border border-neutral-300 overflow-hidden bg-neutral-100 shrink-0 shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={settings.hero.imageUrl || '/images/hero-models.jpg'}
@@ -446,7 +642,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
                     className="px-4 py-2 bg-[#FF5A36] text-white font-bold text-xs rounded-xl hover:bg-[#E04826] transition-colors flex items-center gap-1.5 shadow-sm"
                   >
                     <Upload className="w-3.5 h-3.5" />
-                    <span>{isUploading ? 'Uploading...' : 'Replace Hero Photo'}</span>
+                    <span>{isUploading ? 'Uploading...' : 'Replace Poster Image'}</span>
                   </button>
                   {settings.hero.imageUrl && settings.hero.imageUrl !== '/images/hero-models.jpg' && (
                     <button
@@ -459,12 +655,12 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
                       }
                       className="px-3 py-2 bg-neutral-100 text-neutral-600 hover:text-black font-bold text-xs rounded-xl transition-colors"
                     >
-                      Reset to Default Editorial Models
+                      Reset to Default Models
                     </button>
                   )}
                 </div>
                 <p className="text-[11px] text-neutral-400">
-                  Recommended: High-resolution portrait or lifestyle photo (minimum 1200 × 900px, JPEG or WEBP).
+                  Recommended: Minimum 1600 × 900px, JPEG or WEBP.
                 </p>
                 <input
                   ref={heroImageInputRef}
@@ -477,7 +673,36 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
             </div>
           </div>
 
-          <div className="space-y-4">
+          {/* Contrast & Overlay Darkness Slider */}
+          <div className="p-4 rounded-2xl border border-neutral-200 bg-white space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-neutral-700">
+                Cinematic Contrast Gradient Darkness
+              </label>
+              <span className="text-xs font-mono font-bold text-[#FF5A36]">
+                {settings.hero.overlayDarkness ?? 55}%
+              </span>
+            </div>
+            <input
+              type="range"
+              min={25}
+              max={85}
+              value={settings.hero.overlayDarkness ?? 55}
+              onChange={(e) =>
+                setSettings({
+                  ...settings,
+                  hero: { ...settings.hero, overlayDarkness: parseInt(e.target.value, 10) },
+                })
+              }
+              className="w-full accent-[#FF5A36] cursor-pointer"
+            />
+            <p className="text-[11px] text-neutral-400">
+              Adjusts the dark vignette layer over the video to guarantee maximum legibility of headings and buttons.
+            </p>
+          </div>
+
+          {/* Typography & CTA Form Fields */}
+          <div className="space-y-4 pt-2">
             <div>
               <label className="text-xs font-bold text-neutral-600 block mb-1">
                 Eyebrow Upper Label
@@ -498,7 +723,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-neutral-600 block mb-1">
-                  Headline Primary Line
+                  Headline Primary Line (White)
                 </label>
                 <input
                   type="text"
@@ -543,15 +768,15 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
                     hero: { ...settings.hero, subtitle: e.target.value },
                   })
                 }
-                rows={3}
-                className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs focus:outline-none"
+                rows={2}
+                className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs focus:outline-none font-medium"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-neutral-600 block mb-1">
-                  Primary CTA Button Label
+                  Primary Button Text (Coral)
                 </label>
                 <input
                   type="text"
@@ -568,7 +793,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
 
               <div>
                 <label className="text-xs font-bold text-neutral-600 block mb-1">
-                  Primary CTA Button URL
+                  Primary Button Route
                 </label>
                 <input
                   type="text"
@@ -582,10 +807,12 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
                   className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs font-mono focus:outline-none"
                 />
               </div>
+            </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-neutral-600 block mb-1">
-                  Secondary CTA Button Label
+                  Secondary Button Text (Glass Outline)
                 </label>
                 <input
                   type="text"
@@ -602,7 +829,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
 
               <div>
                 <label className="text-xs font-bold text-neutral-600 block mb-1">
-                  Secondary CTA Button URL
+                  Secondary Button Route
                 </label>
                 <input
                   type="text"
@@ -620,7 +847,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
 
             <div>
               <label className="text-xs font-bold text-neutral-600 block mb-1">
-                Bottom Editorial Reassurance Tagline
+                Bottom Claim Detail Statement
               </label>
               <input
                 type="text"
@@ -631,7 +858,7 @@ export default function CmsEditor({ initialSettings }: { initialSettings: SiteSe
                     hero: { ...settings.hero, bottomDetail: e.target.value },
                   })
                 }
-                className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs font-bold tracking-wider uppercase focus:outline-none"
+                className="w-full px-4 py-2 border border-neutral-300 rounded-xl text-xs font-bold tracking-widest uppercase focus:outline-none"
               />
             </div>
           </div>

@@ -78,7 +78,7 @@ export default async function HomePage() {
       <HeroSection settings={settings} />
 
       {/* CATEGORIES GRID (SHOP BY CATEGORY) */}
-      <section className="w-full px-6 sm:px-10 md:px-16 lg:px-[90px] pt-4 sm:pt-6">
+      <section id="shop-by-category" className="w-full px-6 sm:px-10 md:px-16 lg:px-[90px] pt-4 sm:pt-6">
         <FadeIn direction="up">
           <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111111] tracking-tight">
