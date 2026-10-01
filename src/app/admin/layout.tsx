@@ -15,6 +15,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { getAdminSession, hasPermission } from '../../lib/auth/admin';
+import AdminSignOutButton from '../../components/admin/sign-out-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,15 +129,7 @@ export default async function AdminLayout({
             <span>Setup TOTP MFA</span>
           </Link>
 
-          <form action="/api/admin/logout" method="POST">
-            <button
-              type="submit"
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-red-400 hover:bg-red-950/30 transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-              <span>Sign Out</span>
-            </button>
-          </form>
+          <AdminSignOutButton />
         </div>
       </aside>
 

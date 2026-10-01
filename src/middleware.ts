@@ -10,12 +10,14 @@ export function middleware(request: NextRequest) {
     const sessionCookie = request.cookies.get('inkthread_admin_session')?.value;
 
     if (!sessionCookie && !isLoginPage) {
-      const loginUrl = new URL('/admin/login', request.url);
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = '/admin/login';
       return NextResponse.redirect(loginUrl);
     }
 
     if (sessionCookie && isLoginPage) {
-      const adminUrl = new URL('/admin', request.url);
+      const adminUrl = request.nextUrl.clone();
+      adminUrl.pathname = '/admin';
       return NextResponse.redirect(adminUrl);
     }
   }
