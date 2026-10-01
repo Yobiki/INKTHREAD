@@ -8,10 +8,6 @@ import {
   Image as ImageIcon, 
   Palette, 
   Maximize2, 
-  Play, 
-  Pause, 
-  Volume2, 
-  VolumeX, 
   Sparkles, 
   ArrowRight, 
   ShieldCheck, 
@@ -26,8 +22,6 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ settings }: HeroSectionProps) {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -49,22 +43,16 @@ export default function HeroSection({ settings }: HeroSectionProps) {
 
   const isVideo = claims.mediaType === 'video' && Boolean(claims.videoUrl);
 
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play();
-      setIsPlaying(true);
+  // Guarantee video is 100% silent, auto-playing, and continuous looping
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.loop = true;
+      videoRef.current.play().catch(() => {
+        // Handled: browser autoplay policy restriction fallback
+      });
     }
-  };
-
-  const toggleMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
+  }, [claims.videoUrl]);
 
   const scrollToNext = () => {
     const nextEl = document.getElementById('shop-by-category');
@@ -81,12 +69,12 @@ export default function HeroSection({ settings }: HeroSectionProps) {
       className="relative w-full min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] lg:min-h-[720px] overflow-hidden bg-[#111111] text-white flex flex-col justify-between"
     >
       {/* ========================================================================= */}
-      {/* 1. FULL-SCREEN BACKGROUND MEDIA LAYER (VIDEO OR IMAGE)                    */}
+      {/* 1. FULL-SCREEN BACKGROUND MEDIA LAYER (SILENT, CONTINUOUS LOOPING VIDEO)  */}
       {/* ========================================================================= */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
         {isVideo ? (
           <>
-            {/* Fallback Poster Image (Visible while video buffers or on low-power devices) */}
+            {/* Fallback Poster Image (Visible while video initializes on low-power devices) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={claims.imageUrl}
@@ -96,17 +84,17 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               }`}
             />
 
-            {/* Ambient Full-Bleed Video Element */}
+            {/* Continuous Looping, 100% Muted, Ambient Video */}
             <video
               ref={videoRef}
               autoPlay
               loop
-              muted={isMuted}
+              muted
               playsInline
               preload="auto"
               poster={claims.imageUrl}
               onLoadedData={() => setIsVideoLoaded(true)}
-              className={`w-full h-full object-cover object-center scale-[1.03] transition-opacity duration-1000 transform-gpu ${
+              className={`w-full h-full object-cover object-center scale-[1.03] transition-opacity duration-1000 transform-gpu pointer-events-none ${
                 isVideoLoaded ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -366,7 +354,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
       </div>
 
       {/* ========================================================================= */}
-      {/* 4. BOTTOM BAR: CLAIMS, VIDEO PLAYBACK CONTROLS & SMOOTH SCROLL ARROW      */}
+      {/* 4. BOTTOM BAR: BRAND CLAIMS & SMOOTH SCROLL ARROW (NO PLAY/PAUSE/SOUND)   */}
       {/* ========================================================================= */}
       <div className="relative z-10 w-full px-6 sm:px-10 md:px-16 lg:px-[90px] pb-6 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Bottom Claim Statement */}
@@ -379,49 +367,18 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           {claims.bottomDetail}
         </motion.p>
 
-        {/* Video Controls & Scroll Hint */}
-        <div className="flex items-center gap-3">
-          {isVideo && (
-            <div className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 text-white shadow-lg">
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors text-white"
-                title={isPlaying ? 'Pause video' : 'Play video'}
-              >
-                {isPlaying ? <Pause className="w-3.5 h-3.5 fill-white" /> : <Play className="w-3.5 h-3.5 fill-white ml-0.5" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
-                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors text-white"
-                title={isMuted ? 'Unmute' : 'Mute'}
-              >
-                {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#FF5A36]" />}
-              </button>
-
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-300 pr-1 hidden sm:inline">
-                {isPlaying ? 'Looping' : 'Paused'}
-              </span>
-            </div>
-          )}
-
-          {/* Smooth Scroll Button */}
-          <button
-            type="button"
-            onClick={scrollToNext}
-            aria-label="Scroll to shop collection"
-            className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#111111] flex items-center justify-center transition-all shadow-md hover:scale-105"
-            title="Explore Collection"
-          >
-            <motion.div animate={{ y: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
-              <ChevronDown className="w-4 h-4 stroke-[2.5]" />
-            </motion.div>
-          </button>
-        </div>
+        {/* Smooth Scroll Button to explore collection */}
+        <button
+          type="button"
+          onClick={scrollToNext}
+          aria-label="Scroll to shop collection"
+          className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#111111] flex items-center justify-center transition-all shadow-md hover:scale-105"
+          title="Explore Collection"
+        >
+          <motion.div animate={{ y: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
+            <ChevronDown className="w-4 h-4 stroke-[2.5]" />
+          </motion.div>
+        </button>
       </div>
     </section>
   );
