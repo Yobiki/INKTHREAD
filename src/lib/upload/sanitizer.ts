@@ -25,6 +25,8 @@ const ALLOWED_MIME_TYPES = [
   'image/svg+xml',
   'image/avif',
   'image/gif',
+  'image/x-icon',
+  'image/vnd.microsoft.icon',
   'video/mp4',
   'video/webm',
 ];
@@ -44,6 +46,17 @@ export function sanitizeSvgContent(rawSvg: string): string {
 
 export function verifyMagicBytes(buffer: Buffer): string | null {
   if (buffer.length < 4) return null;
+
+  // ICO / Favicon: 00 00 01 00
+  if (
+    buffer.length >= 4 &&
+    buffer[0] === 0x00 &&
+    buffer[1] === 0x00 &&
+    buffer[2] === 0x01 &&
+    buffer[3] === 0x00
+  ) {
+    return 'image/x-icon';
+  }
 
   // PNG: 89 50 4E 47
   if (

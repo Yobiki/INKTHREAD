@@ -52,7 +52,18 @@ export default function Navbar({ settings }: NavbarProps = {}) {
       ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F8F6F2]/95 backdrop-blur-md border-b border-[#E8E2D5]/70 transition-all h-20 flex items-center">
+    <>
+      {settings?.announcement?.enabled && settings.announcement.text && (
+        <div className="w-full bg-[#111111] text-[#FAF7F0] text-[11px] sm:text-xs py-2 px-4 text-center font-bold tracking-wide flex items-center justify-center gap-2 border-b border-neutral-800 relative z-50">
+          <span>{settings.announcement.text}</span>
+          {settings.announcement.link && (
+            <Link href={settings.announcement.link} className="text-[#FF5A36] underline hover:text-white transition-colors ml-1 font-extrabold">
+              Shop Now →
+            </Link>
+          )}
+        </div>
+      )}
+      <header className="sticky top-0 z-50 bg-[#F8F6F2]/95 backdrop-blur-md border-b border-[#E8E2D5]/70 transition-all h-20 flex items-center">
       <div className="w-full px-6 sm:px-8 md:px-12 lg:px-[90px]">
         <div className="flex items-center justify-between h-20">
           {/* Mobile menu trigger */}
@@ -351,5 +362,6 @@ export default function Navbar({ settings }: NavbarProps = {}) {
         )}
       </AnimatePresence>
     </header>
+    </>
   );
 }

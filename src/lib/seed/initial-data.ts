@@ -520,10 +520,17 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
     name: 'INKTHREAD',
     tagline: 'Wear your idea.',
     logoUrl: '',
+    faviconUrl: '/favicon.ico',
+    iconUrl: '/favicon.ico',
     primaryColor: '#FF5A36',
     creamBgColor: '#FAF7F0',
     accentColor: '#FF5A36',
     currencySymbol: '₹',
+  },
+  announcement: {
+    enabled: true,
+    text: '⚡ Free Express Shipping on orders above ₹999 | 100% Combed Heavyweight Cotton',
+    link: '/shop',
   },
   navigationMenu: [
     { id: 'nav-1', label: 'Home', href: '/', order: 1, isVisible: true },

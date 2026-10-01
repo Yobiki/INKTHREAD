@@ -366,10 +366,17 @@ export interface SiteSettings {
     name: string;
     tagline: string;
     logoUrl?: string;
+    faviconUrl?: string;
+    iconUrl?: string;
     primaryColor: string;
     creamBgColor: string;
     accentColor: string;
     currencySymbol: string;
+  };
+  announcement?: {
+    enabled: boolean;
+    text: string;
+    link?: string;
   };
   navigationMenu?: NavigationMenuItem[];
   contact: {

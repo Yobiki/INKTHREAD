@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Mail, Phone, MapPin, ShieldCheck, Truck, RotateCcw, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { SiteSettings } from '../lib/types';
 
-export default function Footer() {
+export default function Footer({ settings }: { settings?: SiteSettings } = {}) {
   const pathname = usePathname();
 
   if (pathname.startsWith('/admin')) {
@@ -74,9 +75,25 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-2xl tracking-tighter text-white select-none">
-                INK<span className="text-[#F65743]">THREAD</span>
-              </span>
+              {settings?.brand?.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={settings.brand.logoUrl}
+                  alt={settings.brand.name || 'INKTHREAD'}
+                  className="h-8 sm:h-9 w-auto object-contain brightness-0 invert"
+                />
+              ) : (
+                <span className="font-extrabold text-2xl tracking-tighter text-white select-none">
+                  {settings?.brand?.name && settings.brand.name.length >= 3 ? (
+                    <>
+                      {settings.brand.name.substring(0, 3)}
+                      <span className="text-[#F65743]">{settings.brand.name.substring(3)}</span>
+                    </>
+                  ) : (
+                    <>INK<span className="text-[#F65743]">THREAD</span></>
+                  )}
+                </span>
+              )}
             </div>
             <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
               India’s premier on-demand custom apparel printing studio. Designed for creators, brands, college fests, and everyday fashion enthusiasts.
@@ -84,15 +101,15 @@ export default function Footer() {
             <div className="pt-2 text-xs text-neutral-400 space-y-2">
               <p className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#F65743] shrink-0" />
-                <span>Sector 18, Udyog Vihar, Gurugram, Haryana 122015, India</span>
+                <span>{settings?.contact?.address || 'Sector 18, Udyog Vihar, Gurugram, Haryana 122015, India'}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#F65743] shrink-0" />
-                <span>+91 98765 43210 (Mon–Sat, 10 AM – 7 PM IST)</span>
+                <span>{settings?.contact?.phone || '+91 98765 43210'} {settings?.contact?.operatingHours ? `(${settings.contact.operatingHours})` : '(Mon–Sat, 10 AM – 7 PM IST)'}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#F65743] shrink-0" />
-                <span>care@inkthread.in</span>
+                <span>{settings?.contact?.email || 'care@inkthread.in'}</span>
               </p>
             </div>
           </div>
@@ -213,7 +230,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-neutral-800 text-xs text-neutral-500 flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          © {new Date().getFullYear()} INKTHREAD India Private Limited. All prices in Indian Rupees (₹) inclusive of all taxes.
+          © {new Date().getFullYear()} {settings?.brand?.name || "INKTHREAD"} India Private Limited. All prices in Indian Rupees (₹) inclusive of all taxes.
         </div>
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           {['UPI / QR', 'RuPay', 'Visa / MC', 'NetBanking', '100% Secure'].map((badge) => (

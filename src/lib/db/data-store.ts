@@ -477,6 +477,7 @@ export const db = {
       policies: settings.policies ? { ...local.settings?.policies, ...settings.policies } : local.settings?.policies,
       contact: settings.contact ? { ...local.settings?.contact, ...settings.contact } : local.settings?.contact,
       seo: settings.seo ? { ...local.settings?.seo, ...settings.seo } : local.settings?.seo,
+      announcement: settings.announcement ? { ...local.settings?.announcement, ...settings.announcement } : local.settings?.announcement,
       navigationMenu: settings.navigationMenu !== undefined ? settings.navigationMenu : local.settings?.navigationMenu,
     };
     saveLocalDb(local);
