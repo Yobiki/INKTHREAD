@@ -123,11 +123,8 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           style={{ opacity: (claims.overlayDarkness / 100) * 1.35 }}
         />
 
-        {/* Top-and-Bottom Vignette for cinematic editorial depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50" />
-
-        {/* Bottom subtle edge blend into subsequent warm ivory section */}
-        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#F8F6F2] via-[#F8F6F2]/30 to-transparent pointer-events-none" />
+        {/* Top Vignette for header separation (no bottom blended fade) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* ========================================================================= */}
@@ -150,7 +147,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.24em] text-[#FAF7F0]/95 drop-shadow-sm">
                 {claims.eyebrow}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#FF5A36]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-white/20 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#FF5A36]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A36] animate-ping" />
                 <span>240 GSM Heavyweight</span>
               </span>
@@ -199,7 +196,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               >
                 <Link
                   href={claims.primaryCtaLink}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-4 rounded-2xl bg-[#FF5A36] hover:bg-[#E04826] text-white font-extrabold text-sm tracking-wide transition-all shadow-[0_12px_32px_rgba(255,90,54,0.45)] hover:shadow-[0_16px_40px_rgba(255,90,54,0.6)] focus:outline-none focus:ring-2 focus:ring-[#FF5A36] focus:ring-offset-2 focus:ring-offset-black"
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-4 rounded-2xl bg-[#FF5A36] hover:bg-[#E04826] text-white font-extrabold text-sm tracking-wide transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#FF5A36] focus:ring-offset-2 focus:ring-offset-black"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>{claims.primaryCtaText}</span>
@@ -222,7 +219,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               >
                 <Link
                   href={claims.secondaryCtaLink}
-                  className="w-full inline-flex items-center justify-center px-7 sm:px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm tracking-wide border border-white/30 hover:border-white/60 backdrop-blur-md transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+                  className="w-full inline-flex items-center justify-center px-7 sm:px-8 py-4 rounded-2xl bg-white hover:bg-neutral-100 text-[#111111] font-extrabold text-sm tracking-wide border border-transparent transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
                 >
                   <span>{claims.secondaryCtaText}</span>
                 </Link>
@@ -236,15 +233,15 @@ export default function HeroSection({ settings }: HeroSectionProps) {
               transition={{ duration: 0.7, delay: 0.45 }}
               className="flex flex-wrap items-center gap-3 pt-3 text-[11px] sm:text-xs text-neutral-300 font-semibold"
             >
-              <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1.5 bg-black/70 px-3 py-1.5 rounded-xl border border-white/15">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A36]" />
                 <span>100% Combed Cotton</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1.5 bg-black/70 px-3 py-1.5 rounded-xl border border-white/15">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A36]" />
                 <span>300 DPI Industrial DTG</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1.5 bg-black/70 px-3 py-1.5 rounded-xl border border-white/15">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A36]" />
                 <span>No Minimums</span>
               </div>
@@ -362,7 +359,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="text-[11px] sm:text-xs font-black uppercase tracking-[0.24em] text-neutral-800 text-center sm:text-left drop-shadow-sm"
+          className="text-[11px] sm:text-xs font-black uppercase tracking-[0.24em] text-neutral-300 text-center sm:text-left drop-shadow"
         >
           {claims.bottomDetail}
         </motion.p>
@@ -372,7 +369,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
           type="button"
           onClick={scrollToNext}
           aria-label="Scroll to shop collection"
-          className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#111111] flex items-center justify-center transition-all shadow-md hover:scale-105"
+          className="w-9 h-9 rounded-full bg-white hover:bg-neutral-100 text-[#111111] flex items-center justify-center transition-all shadow-md hover:scale-105"
           title="Explore Collection"
         >
           <motion.div animate={{ y: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
