@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { UPLOAD_DIR } from '../../../../lib/upload/sanitizer';
 
 const MIME_MAP: Record<string, string> = {
   '.png': 'image/png',
@@ -27,8 +28,7 @@ export async function GET(
     }
 
     const filename = path.basename(rawFilename);
-    const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-    const filePath = path.join(uploadsDir, filename);
+    const filePath = path.join(UPLOAD_DIR, filename);
 
     if (!fs.existsSync(filePath)) {
       return new NextResponse('File not found', { status: 404 });

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { UPLOAD_DIR } from '../../../lib/upload/sanitizer';
 
 const MIME_MAP: Record<string, string> = {
   '.png': 'image/png',
@@ -28,8 +29,7 @@ export async function GET(
 
     // Sanitize filename to prevent directory traversal attacks
     const filename = path.basename(rawFilename);
-    const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-    const filePath = path.join(uploadsDir, filename);
+    const filePath = path.join(UPLOAD_DIR, filename);
 
     // Verify file exists and is a regular file
     if (!fs.existsSync(filePath)) {

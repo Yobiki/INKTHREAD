@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { UPLOAD_DIR } from '../../../../../../lib/upload/sanitizer';
 import { db } from '../../../../../../lib/db/data-store';
 import { DesignElement, Order, OrderItem } from '../../../../../../lib/types';
 
@@ -71,7 +72,7 @@ async function servePrintFile(
       let imageHref = el.content;
       if (imageHref.startsWith('/uploads/')) {
         const filename = path.basename(imageHref);
-        const localPath = path.join(process.cwd(), 'public', 'uploads', filename);
+        const localPath = path.join(UPLOAD_DIR, filename);
         if (fs.existsSync(localPath)) {
           const buf = await fs.promises.readFile(localPath);
           const ext = path.extname(filename).toLowerCase();
@@ -195,7 +196,7 @@ export async function GET(
       const contentUrl = imageEl.content;
       if (contentUrl.startsWith('/uploads/')) {
         const filename = path.basename(contentUrl);
-        const filePath = path.join(process.cwd(), 'public', 'uploads', filename);
+        const filePath = path.join(UPLOAD_DIR, filename);
 
         if (fs.existsSync(filePath)) {
           const buffer = await fs.promises.readFile(filePath);
